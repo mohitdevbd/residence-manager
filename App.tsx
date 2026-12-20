@@ -37,7 +37,7 @@ import {
   INITIAL_TENANTS, 
   INITIAL_PAYMENTS, 
   INITIAL_BILLS, 
-  DEMO_OWNER
+  SAMPLE_OWNER
 } from './constants';
 import { Room, Tenant, Payment, Bill, User, Role } from './types';
 import { Card, Badge, Button, Input, Select, Modal, Textarea, Toast } from './components/UIComponents';
@@ -58,7 +58,7 @@ const TRANSLATIONS = {
     manageYour: 'Manage your',
     // Login
     welcomeTitle: 'Welcome to RentFlow',
-    selectDemo: 'Select a portal to continue',
+    selectSample: 'Select a portal to continue',
     owner: 'Property Owner',
     ownerDesc: 'Manage rooms, tenants & finances',
     tenant: 'Tenant Portal',
@@ -71,7 +71,7 @@ const TRANSLATIONS = {
     loginError: 'Invalid mobile number or password',
     loginSuccess: 'Login successful!',
     ownerLoginNote: '(Default Owner Access)',
-    passwordNote: 'Demo · 01000000001 / demo-only',
+    passwordNote: '01000000001 / sample-only',
     // Stats
     totalRooms: 'Total Rooms',
     activeTenants: 'Active Tenants',
@@ -167,7 +167,7 @@ const TRANSLATIONS = {
     phRent: 'e.g., 5000',
     phDesc: 'Room amenities, features...',
     phName: 'John Doe',
-    phEmail: 'demo@example.invalid',
+    phEmail: 'sample@example.invalid',
     phPhone: '+91 98765 43210',
     phCustomRent: 'Leave empty for room default',
     phId: 'Aadhar/Passport number',
@@ -239,7 +239,7 @@ const TRANSLATIONS = {
     manageYour: 'ব্যবস্থাপনা করুন',
     // Login
     welcomeTitle: 'RentFlow তে স্বাগতম',
-    selectDemo: 'চালিয়ে যেতে একটি পোর্টাল নির্বাচন করুন',
+    selectSample: 'চালিয়ে যেতে একটি পোর্টাল নির্বাচন করুন',
     owner: 'বাড়ির মালিক',
     ownerDesc: 'রুম, ভাড়াটিয়া এবং অর্থ ব্যবস্থাপনা',
     tenant: 'ভাড়াটিয়া পোর্টাল',
@@ -252,7 +252,7 @@ const TRANSLATIONS = {
     loginError: 'ভুল মোবাইল নম্বর বা পাসওয়ার্ড',
     loginSuccess: 'লগইন সফল!',
     ownerLoginNote: '(ডিফল্ট মালিক প্রবেশাধিকার)',
-    passwordNote: 'ডেমো · 01000000001 / demo-only',
+    passwordNote: 'নমুনা · 01000000001 / sample-only',
     // Stats
     totalRooms: 'মোট রুম',
     activeTenants: 'সক্রিয় ভাড়াটিয়া',
@@ -348,7 +348,7 @@ const TRANSLATIONS = {
     phRent: 'যেমন, ৫০০০',
     phDesc: 'রুমের সুবিধা...',
     phName: 'জন ডো',
-    phEmail: 'demo@example.invalid',
+    phEmail: 'sample@example.invalid',
     phPhone: '+৮৮০...',
     phCustomRent: 'ডিফল্টের জন্য খালি রাখুন',
     phId: 'জাতীয় পরিচয়পত্র/পাসপোর্ট',
@@ -434,17 +434,17 @@ const LoginView: React.FC<{
   const t = (key: keyof typeof TRANSLATIONS['en']) => TRANSLATIONS[lang][key] || key;
 
   const handleTenantLogin = () => {
-    // Demo persona switch only
+    // Sample persona switch only
     const tenant = allTenants.find(t => t.phone === mobile);
     
-    if (tenant && tenant.id === 't1' && password === 'demo-only') {
+    if (tenant && tenant.id === 't1' && password === 'sample-only') {
       const tenantUser: User = {
         id: `user-${tenant.id}`,
         name: tenant.name,
         email: tenant.email,
         role: 'tenant',
         tenantId: tenant.id,
-        avatar: `https://example.invalid/demo`
+        avatar: `https://example.invalid/sample`
       };
       onLogin('tenant', tenantUser);
     } else {
@@ -472,7 +472,7 @@ const LoginView: React.FC<{
         
         {mode === 'selection' ? (
           <>
-            <p className="text-slate-500 mb-8">{t('selectDemo')}</p>
+            <p className="text-slate-500 mb-8">{t('selectSample')}</p>
             <div className="space-y-4">
               <button 
                 type="button"
@@ -641,32 +641,32 @@ export default function App() {
   
   // -- LOCAL STORAGE INIT --
   const [rooms, setRooms] = useState<Room[]>(() => {
-    const saved = localStorage.getItem('portfolio-demo:'+'demo_rentflow_rooms');
+    const saved = localStorage.getItem('portfolio-sample:'+'sample_rentflow_rooms');
     return saved ? JSON.parse(saved) : INITIAL_ROOMS;
   });
   const [tenants, setTenants] = useState<Tenant[]>(() => {
-    const saved = localStorage.getItem('portfolio-demo:'+'demo_rentflow_tenants');
+    const saved = localStorage.getItem('portfolio-sample:'+'sample_rentflow_tenants');
     return saved ? JSON.parse(saved) : INITIAL_TENANTS;
   });
   const [payments, setPayments] = useState<Payment[]>(() => {
-    const saved = localStorage.getItem('portfolio-demo:'+'demo_rentflow_payments');
+    const saved = localStorage.getItem('portfolio-sample:'+'sample_rentflow_payments');
     return saved ? JSON.parse(saved) : INITIAL_PAYMENTS;
   });
   const [bills, setBills] = useState<Bill[]>(() => {
-    const saved = localStorage.getItem('portfolio-demo:'+'demo_rentflow_bills');
+    const saved = localStorage.getItem('portfolio-sample:'+'sample_rentflow_bills');
     return saved ? JSON.parse(saved) : INITIAL_BILLS;
   });
 
   // -- SAVE EFFECTS --
-  useEffect(() => { localStorage.setItem('portfolio-demo:'+'demo_rentflow_rooms', JSON.stringify(rooms)); }, [rooms]);
-  useEffect(() => { localStorage.setItem('portfolio-demo:'+'demo_rentflow_tenants', JSON.stringify(tenants)); }, [tenants]);
-  useEffect(() => { localStorage.setItem('portfolio-demo:'+'demo_rentflow_payments', JSON.stringify(payments)); }, [payments]);
-  useEffect(() => { localStorage.setItem('portfolio-demo:'+'demo_rentflow_bills', JSON.stringify(bills)); }, [bills]);
+  useEffect(() => { localStorage.setItem('portfolio-sample:'+'sample_rentflow_rooms', JSON.stringify(rooms)); }, [rooms]);
+  useEffect(() => { localStorage.setItem('portfolio-sample:'+'sample_rentflow_tenants', JSON.stringify(tenants)); }, [tenants]);
+  useEffect(() => { localStorage.setItem('portfolio-sample:'+'sample_rentflow_payments', JSON.stringify(payments)); }, [payments]);
+  useEffect(() => { localStorage.setItem('portfolio-sample:'+'sample_rentflow_bills', JSON.stringify(bills)); }, [bills]);
   
   // Initialize language from localStorage (public/default)
   const [lang, setLang] = useState<'en' | 'bn'>(() => {
     try {
-      const saved = localStorage.getItem('portfolio-demo:'+'demo_rentflow_lang_public');
+      const saved = localStorage.getItem('portfolio-sample:'+'sample_rentflow_lang_public');
       return (saved === 'en' || saved === 'bn') ? saved : 'en';
     } catch (e) {
       return 'en';
@@ -707,10 +707,10 @@ export default function App() {
     try {
       if (user) {
         // Save to user-specific key
-        localStorage.setItem('portfolio-demo:'+`demo_rentflow_lang_${user.id}`, l);
+        localStorage.setItem('portfolio-sample:'+`sample_rentflow_lang_${user.id}`, l);
       } else {
         // Save to public key (login screen)
-        localStorage.setItem('portfolio-demo:'+'demo_rentflow_lang_public', l);
+        localStorage.setItem('portfolio-sample:'+'sample_rentflow_lang_public', l);
       }
     } catch (e) {
       console.error("Failed to save language preference", e);
@@ -742,7 +742,7 @@ export default function App() {
   };
 
   const handleLogin = (role: Role, tenantUser?: User) => {
-    const newUser = role === 'owner' ? DEMO_OWNER : (tenantUser || null);
+    const newUser = role === 'owner' ? SAMPLE_OWNER : (tenantUser || null);
     
     if (newUser) {
         setUser(newUser);
@@ -750,7 +750,7 @@ export default function App() {
         
         // Attempt to load user-specific language preference
         try {
-          const savedUserLang = localStorage.getItem('portfolio-demo:'+`demo_rentflow_lang_${newUser.id}`);
+          const savedUserLang = localStorage.getItem('portfolio-sample:'+`sample_rentflow_lang_${newUser.id}`);
           if (savedUserLang === 'en' || savedUserLang === 'bn') {
             setLang(savedUserLang);
           }
@@ -764,7 +764,7 @@ export default function App() {
     setUser(null);
     // Revert to public/default language preference for the login screen
     try {
-      const publicLang = localStorage.getItem('portfolio-demo:'+'demo_rentflow_lang_public');
+      const publicLang = localStorage.getItem('portfolio-sample:'+'sample_rentflow_lang_public');
       if (publicLang === 'en' || publicLang === 'bn') {
         setLang(publicLang);
       }
