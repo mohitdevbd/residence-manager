@@ -4,6 +4,21 @@
 
 Explore room occupancy, rent and tenant accounts in a two-room property dashboard built with React.
 
+[**Live preview ↗**](https://mohitdevbd.github.io/mohitdevbd/residence-manager/) &nbsp; · &nbsp; [**Case study**](https://mohitdevbd.github.io/mohitdevbd/residence-manager/case/) &nbsp; · &nbsp; [All projects](https://mohitdevbd.github.io/mohitdevbd/)
+
+[![Residence Manager — desktop and mobile screenshots](https://raw.githubusercontent.com/mohitdevbd/mohitdevbd/47fb55887fa94fe7d5e511b644cbcfc7dd968c1a/docs/screens/residence-manager.jpg)](https://mohitdevbd.github.io/mohitdevbd/residence-manager/)
+
+## Case study · Connecting a room to a tenant account
+
+**The challenge**  
+A small property owner switching between rooms and tenant records can lose track of which balance belongs to which occupant.
+
+**Design decisions**  
+I kept the example to two rooms and separated the property overview from the individual account. That makes room assignment and account details easy to compare.
+
+**What you can verify**  
+Review both rooms as the owner, then select the sample tenant. Compare the scope of each view without entering real names or rent records.
+
 ## Compare two perspectives
 
 1. Open the owner view and inspect the two sample rooms.
